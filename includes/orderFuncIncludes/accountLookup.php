@@ -128,9 +128,12 @@ function kontoopslag($o_art, $sort, $fokus, $id, $kontonr, $firmanavn, $addr1, $
 	}
     
     // Base query
-    $base_query = "SELECT id, kontonr, firmanavn, addr1, addr2, postnr, bynavn, land, kontakt, tlf 
-                   FROM adresser 
-                   WHERE art = 'D' AND lukket != 'on'";
+   // 20260830 Sawaneh o_art='KO' (Kreditoropslag) must query suppliers, not customers; previously
+// hardcoded to art='D' even though the column header already switched to "Leverandørnr" (SST-XXX)
+$account_art = ($o_art == 'KO') ? 'K' : 'D';
+$base_query = "SELECT id, kontonr, firmanavn, addr1, addr2, postnr, bynavn, land, kontakt, tlf 
+               FROM adresser 
+               WHERE art = '$account_art' AND lukket != 'on'";
 
     // Define columns for the grid
     $columns = [

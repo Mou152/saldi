@@ -1524,9 +1524,15 @@ if (!$max_lager)
 if (!$volume_lager)
     $volume_lager = 0;
 
+// 20260830 Sawaneh Skip duplicate grupper rows for the same language (case/whitespace-insensitive)
+// so the item card lists each language once, even on installs where duplicates already exist (SST-XXX)
 $x = 0;
+$seen_sprog = array();
 $q = db_select("select * from grupper where art = 'VSPR' order by kodenr", __FILE__ . " linje " . __LINE__);
 while ($r = db_fetch_array($q)) {
+    $sprog_key = strtolower(trim($r['box1']));
+    if (isset($seen_sprog[$sprog_key])) continue;
+    $seen_sprog[$sprog_key] = true;
     $x++;
     $vare_sprog_id[$x] = $r['kodenr'];
     $vare_sprog[$x] = $r['box1'];
