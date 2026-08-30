@@ -165,7 +165,7 @@ if (isset($_POST) && $_POST) {
 
 	#tjekker om sprog_id er sat og hvis ikke, oprettes sprog_id
 	if ($formularsprog && $formularsprog!='Dansk') {
-		$qtxt = "select kodenr from grupper where art = 'VSPR' and box1='$formularsprog'";
+				$qtxt = "select kodenr from grupper where art = 'VSPR' and lower(box1) = lower('$formularsprog')"; // 20260830 Sawaneh Case-insensitive match, consistent with sprog() below, to stop duplicate language rows (SST-XXX)
 		if ($r=db_fetch_array($q=db_select($qtxt,__FILE__ . " linje " . __LINE__))) {
 			$form_sprog_id = $r['kodenr'];
 		} else {
